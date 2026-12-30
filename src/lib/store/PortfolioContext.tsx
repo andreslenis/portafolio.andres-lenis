@@ -17,7 +17,7 @@ type Ctx = {
   importJson: (s: string) => boolean;
 };
 
-const STORAGE_KEY = "portfolio-data-v1";
+const STORAGE_KEY = "portfolio-data-v2";
 const PortfolioContext = createContext<Ctx | null>(null);
 
 export function PortfolioProvider({ children }: { children: ReactNode }) {
@@ -27,7 +27,10 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setDataState(JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw) as PortfolioData;
+        setDataState({ ...DEFAULT_DATA, ...parsed, contact: { ...DEFAULT_DATA.contact, ...parsed.contact }, hero: { ...DEFAULT_DATA.hero, ...parsed.hero } });
+      }
     } catch {}
     setMounted(true);
   }, []);

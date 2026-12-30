@@ -1,9 +1,13 @@
 "use client";
+import { useEffect } from "react";
 import { usePortfolio } from "@/lib/store/PortfolioContext";
+import { useAchievements } from "@/lib/hooks/useAchievements";
 import { motion } from "framer-motion";
 
 export default function Hero({ onCV }: { onCV: () => void }) {
   const { data } = usePortfolio();
+  const { unlock } = useAchievements();
+  useEffect(() => { unlock("primer-contacto"); }, [unlock]);
   const h = data.hero;
   return (
     <section id="inicio" className="min-h-screen flex items-center justify-center px-4 pt-20">

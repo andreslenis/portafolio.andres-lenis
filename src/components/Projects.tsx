@@ -1,18 +1,29 @@
 "use client";
 import { useState } from "react";
 import { usePortfolio } from "@/lib/store/PortfolioContext";
+import { useAchievements } from "@/lib/hooks/useAchievements";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Project } from "@/lib/types";
 
 export default function Projects() {
   const { data } = usePortfolio();
+  const { unlock } = useAchievements();
   const [selected, setSelected] = useState<Project | null>(null);
+  const [opened, setOpened] = useState<Set<string>>(new Set());
+  const open = (p: Project) => {
+    setSelected(p);
+    setOpened((prev) => {
+      const next = new Set(prev); next.add(p.id);
+      if (next.size >= 2) unlock("explorador-misiones");
+      return next;
+    });
+  };
   return (
     <section id="proyectos" className="max-w-6xl mx-auto px-4 py-20">
       <h2 className="text-3xl font-bold mb-8 text-[#38BDF8]">Misiones</h2>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {data.projects.map((p) => (
-          <button key={p.id} onClick={() => setSelected(p)} className="text-left p-5 rounded-lg bg-[#111827] neon-border hover:glow transition">
+          <button key={p.id} onClick={() => open(p)} className="text-left p-5 rounded-lg bg-[#111827] neon-border hover:glow transition">
             <div className="flex justify-between items-start mb-2">
               <h3 className="font-semibold">{p.title}</h3>
               <span className="text-xs px-2 py-0.5 rounded bg-[#1E293B] text-[#38BDF8]">{p.role}</span>

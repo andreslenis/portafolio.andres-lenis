@@ -1,8 +1,12 @@
 "use client";
+import { useEffect } from "react";
 import { usePortfolio } from "@/lib/store/PortfolioContext";
+import { useAchievements } from "@/lib/hooks/useAchievements";
 
 export default function CVModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { data } = usePortfolio();
+  const { unlock } = useAchievements();
+  useEffect(() => { if (open) unlock("reclutador-curioso"); }, [open, unlock]);
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onClick={onClose}>

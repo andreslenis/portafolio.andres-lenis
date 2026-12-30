@@ -38,10 +38,18 @@ export type HeroData = {
 
 export type Contact = {
   email: string;
-  linkedin: string;
+  phone: string;
   whatsapp: string;
+  whatsappMessage: string;
+  linkedin: string;
+  github: string;
+  location: string;
   cvUrl: string;
   executiveSummary: string;
+  ctaTitle: string;
+  ctaSubtitle: string;
+  ctaButton: string;
+  availability: string;
 };
 
 export type PortfolioData = {

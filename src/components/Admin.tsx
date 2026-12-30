@@ -7,7 +7,7 @@ export default function Admin({ open, onClose }: { open: boolean; onClose: () =>
   const { data, updateHero, updateContact, setProjects, setSkills, setPin, reset, exportJson, importJson } = usePortfolio();
   const [pin, setPinInput] = useState("");
   const [authed, setAuthed] = useState(false);
-  const [tab, setTab] = useState<"hero" | "projects" | "skills" | "data">("hero");
+  const [tab, setTab] = useState<"hero" | "projects" | "skills" | "contacto" | "data">("hero");
 
   if (!open) return null;
   if (!authed) {
@@ -39,7 +39,7 @@ export default function Admin({ open, onClose }: { open: boolean; onClose: () =>
           <button onClick={onClose} className="text-slate-400">✕</button>
         </div>
         <div className="flex gap-2 mb-4 flex-wrap">
-          {(["hero", "projects", "skills", "data"] as const).map((t) => (
+          {(["hero", "projects", "skills", "contacto", "data"] as const).map((t) => (
             <button key={t} onClick={() => setTab(t)} className={`px-3 py-1 rounded text-sm ${tab === t ? "bg-[#38BDF8] text-[#0B0F19]" : "bg-[#1E293B]"}`}>{t}</button>
           ))}
         </div>
@@ -82,6 +82,21 @@ export default function Admin({ open, onClose }: { open: boolean; onClose: () =>
                 <button onClick={() => delSkill(s.id)} className="text-xs text-red-400">Eliminar</button>
               </div>
             ))}
+          </div>
+        )}
+
+        {tab === "contacto" && (
+          <div className="space-y-2">
+            {(["email","phone","whatsapp","whatsappMessage","linkedin","github","location","cvUrl","ctaTitle","ctaSubtitle","ctaButton","availability","executiveSummary"] as const).map((k) => (
+              <input key={k} className="w-full px-3 py-2 rounded bg-[#1E293B]" value={(data.contact as any)[k]} onChange={(e) => updateContact({ ...data.contact, [k]: e.target.value })} placeholder={k} />
+            ))}
+            <div className="flex gap-2 flex-wrap mt-2">
+              <a href={`mailto:${data.contact.email}`} target="_blank" rel="noreferrer" className="px-3 py-1 rounded bg-[#38BDF8] text-[#0B0F19] text-sm">Probar Email</a>
+              <a href={data.contact.whatsapp} target="_blank" rel="noreferrer" className="px-3 py-1 rounded bg-[#38BDF8] text-[#0B0F19] text-sm">Probar WhatsApp</a>
+              <a href={data.contact.linkedin} target="_blank" rel="noreferrer" className="px-3 py-1 rounded bg-[#38BDF8] text-[#0B0F19] text-sm">Probar LinkedIn</a>
+              <a href={data.contact.github} target="_blank" rel="noreferrer" className="px-3 py-1 rounded bg-[#38BDF8] text-[#0B0F19] text-sm">Probar GitHub</a>
+              <a href={data.contact.cvUrl} target="_blank" rel="noreferrer" className="px-3 py-1 rounded bg-[#38BDF8] text-[#0B0F19] text-sm">Probar CV</a>
+            </div>
           </div>
         )}
 
