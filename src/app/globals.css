@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0B0F19;
+  --fg: #E2E8F0;
+  --accent: #38BDF8;
+  --muted: #1E293B;
+  --border: rgba(56, 189, 248, 0.15);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+.glow:hover { box-shadow: 0 0 24px rgba(56,189,248,0.25); }
+
+.neon-border { border: 1px solid rgba(56,189,248,0.2); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0B0F19; }
+::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+
+.typewriter-cursor::after { content: "▌"; animation: blink 1s step-end infinite; color: #38BDF8; }
+@keyframes blink { 50% { opacity: 0; } }
+
+@keyframes toastIn { from { opacity:0; transform: translateY(-10px);} to { opacity:1; transform: translateY(0);} }
+.toast { animation: toastIn .3s ease; }
